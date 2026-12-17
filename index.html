@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mapbox pieces · Elias Omondi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive maps built with Mapbox GL JS: ice flow in Greenland and Alaska, every tropical cyclone since 1980, and shade moving across Seville.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090c;--ink:#eef2f5;--dim:#8d9aa5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:56px 24px 40px}
+h1{font-weight:300;font-size:clamp(36px,6vw,56px);line-height:1.05;margin:0 0 12px}
+.lede{color:var(--dim);max-width:620px;margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:36px 28px}
+a.piece{color:inherit;text-decoration:none;display:block}
+a.piece img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:3px;transition:opacity .2s}
+a.piece:hover img{opacity:.85}
+a.piece:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+h2{font-weight:400;font-size:22px;margin:14px 0 4px}
+a.piece p{margin:0;color:var(--dim);font-size:15px}
+footer{color:var(--dim);font-size:13px;margin-top:56px}
+footer a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mapbox pieces</h1>
+  <p class="lede">Interactive maps built with Mapbox GL JS and open scientific data. Each one runs live in your browser: drag, zoom, hover and play.</p>
+  <div class="grid">
+    <a class="piece" href="greenland-ice-flow/"><img src="img/greenland.jpg" alt="Particles tracing ice flow across Greenland on a dark globe"><h2>Greenland ice flow</h2><p>Thousands of particles follow NASA's measured ice speeds, from the still interior to outlet glaciers moving kilometres a year.</p></a>
+    <a class="piece" href="alaska-glacier-flow/"><img src="img/alaska.jpg" alt="Glacier flow lines over satellite imagery of the Alaska coast"><h2>Alaska glacier flow</h2><p>The glaciers of the St Elias coast flowing over satellite imagery, with Columbia, Hubbard and Malaspina pouring into the Gulf of Alaska.</p></a>
+    <a class="piece" href="tropical-cyclones/"><img src="img/cyclones.jpg" alt="Tropical cyclone tracks over the western Pacific on a globe"><h2>Tropical cyclones since 1980</h2><p>Every named tropical storm in NOAA's archive, replayed on a turning globe and coloured by Saffir–Simpson category.</p></a>
+    <a class="piece" href="seville-shade/"><img src="img/seville.jpg" alt="3D buildings and trees around Seville Cathedral"><h2>Shade in Seville</h2><p>The sun's real path over Seville on a July day, lighting Mapbox's 3D city, trees and Cathedral from sunrise to night.</p></a>
+  </div>
+  <footer>© Elias Omondi, 2026 · Data: NASA MEaSUREs ITS_LIVE, NOAA IBTrACS v4 · Maps © Mapbox, © OpenStreetMap · <a href="https://www.linkedin.com/in/eliasotieno">LinkedIn</a></footer>
+</main>
+</body>
+</html>
