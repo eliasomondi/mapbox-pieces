@@ -61,7 +61,7 @@ function sun(minLocal){
 }
 
 const map=new mapboxgl.Map({container:"map",center:PLACES[0][1],zoom:PLACES[0][2],pitch:PLACES[0][3],bearing:PLACES[0][4],
-  style:{version:8,imports:[{id:"basemap",url:"mapbox://styles/mapbox/standard",config:{lightPreset:"day",show3dObjects:true,show3dTrees:true,showPointOfInterestLabels:false,showTransitLabels:false,theme:"default"}}],sources:{},layers:[]}});
+  style:"mapbox://styles/mapbox/standard",config:{basemap:{lightPreset:"day",show3dObjects:true,show3dTrees:true,showPointOfInterestLabels:false,showTransitLabels:false,theme:"default"}}});
 map.addControl(new mapboxgl.NavigationControl({visualizePitch:true}),"top-right");
 map.addControl(new mapboxgl.ScaleControl({maxWidth:100}),"bottom-right");
 
@@ -76,8 +76,8 @@ function apply(m){
   const isNight=s.alt<-2;
   if(isNight!==night){night=isNight;try{map.setConfigProperty("basemap","lightPreset",isNight?"night":"day");}catch(e){}}
   map.setLights([
-    {id:"amb",type:"ambient",properties:{color:isNight?"#3a4a6a":`rgb(${mix([170,150,170],[255,255,255],up)})`,intensity:isNight?.25:.35+.25*up}},
-    {id:"sun",type:"directional",properties:{direction:[s.az,Math.min(89,Math.max(0,90-s.alt))],color:`rgb(${c})`,intensity:s.alt>0?.35+.45*up:0,"cast-shadows":true,"shadow-intensity":s.alt>0?1:0}}
+    {id:"amb",type:"ambient",properties:{color:isNight?"#3a4a6a":`rgb(${mix([170,150,170],[255,255,255],up)})`,intensity:isNight?.25:.16+.1*up}},
+    {id:"sun",type:"directional",properties:{direction:[s.az,Math.min(89,Math.max(0,90-s.alt))],color:`rgb(${c})`,intensity:s.alt>0?.55+.45*up:0,"cast-shadows":true,"shadow-intensity":s.alt>0?1:0,"shadow-quality":1}}
   ]);
 }
 slider.addEventListener("input",()=>apply(+slider.value));
